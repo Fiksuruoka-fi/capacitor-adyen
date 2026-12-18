@@ -30,23 +30,23 @@ type ButtonProps = {
   onBlur?: (event: FocusEvent) => void;
 };
 
-function Button(props: ButtonProps) {
+function Button(props: ButtonProps): h.JSX.Element {
   const {
     children,
     variant,
     classNameModifiers,
-    status,
-    label,
-    onClickCompletedLabel,
+    status: _status,
+    label: _label,
+    onClickCompletedLabel: _onClickCompletedLabel,
     ariaLabel,
     ariaDescribedBy,
-    secondaryLabel,
-    icon,
-    onClickCompletedIcon,
-    inline,
-    href,
-    target,
-    rel,
+    secondaryLabel: _secondaryLabel,
+    icon: _icon,
+    onClickCompletedIcon: _onClickCompletedIcon,
+    inline: _inline,
+    href: _href,
+    target: _target,
+    rel: _rel,
     buttonRef,
     ...restProps
   } = props;

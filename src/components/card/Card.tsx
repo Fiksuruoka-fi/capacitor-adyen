@@ -17,7 +17,9 @@ import CardDetails from './CardDetails';
 import './styles.scss';
 
 class Card extends AdyenCardComponent {
-  declare public props: ExtendedCardConfiguration;
+  declare public props: AdyenCardComponent['props'] & ExtendedCardConfiguration;
+
+  private nativeCardRef: CardDetails | null = null;
 
   private logger = createConsola({ level: -999, defaults: { tag: 'adyen:card-with-native-support' } });
   private onSubmitListener?: PluginListenerHandle;
@@ -128,16 +130,14 @@ class Card extends AdyenCardComponent {
     });
 
     // Then update the child component if it's mounted
-    if (this.componentRef?.updateCardState) {
-      this.componentRef.updateCardState(updates);
-    }
+    this.nativeCardRef?.updateCardState(updates);
   };
 
   /**
    * Reference to the NativeCard component instance (if mounted)
    */
-  private setNativeCardRef = (ref: any): void => {
-    this.componentRef = ref;
+  private setNativeCardRef = (ref: CardDetails | null): void => {
+    this.nativeCardRef = ref;
   };
 
   /**

@@ -7,7 +7,7 @@ This guide provides instructions for contributing to this Capacitor plugin.
 ### Local Setup
 
 1. Fork and clone the repo.
-1. Install the dependencies.
+1. Use Node 24 and run `npm ci` in the repository root.
 
     ```shell
     npm install
@@ -23,15 +23,25 @@ This guide provides instructions for contributing to this Capacitor plugin.
 
 #### `npm run build`
 
-Build the plugin web assets and generate plugin API documentation using [`@capacitor/docgen`](https://github.com/ionic-team/capacitor-docgen).
+Build the plugin web assets and generate plugin API documentation using TypeDoc.
 
 It will compile the TypeScript code from `src/` into ESM JavaScript in `dist/esm/`. These files are used in apps with bundlers when your plugin is imported.
 
 Then, Rollup will bundle the code into a single file at `dist/plugin.js`. This file is used in apps without bundlers by including it as a script in `index.html`.
 
+#### `npm test`
+
+Build the plugin and run the Node tests for native card events and the web fallback. The tests mock Adyen Web and the native bridge. They do not contact a merchant account.
+
 #### `npm run verify`
 
-Build and validate the web and native projects.
+Build the iOS plugin and run Android builds, JVM tests and web verification. For iOS unit tests, run the following command with an installed simulator name.
+
+```bash
+xcodebuild -scheme FoodelloCapacitorAdyen -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+See the [example setup](example/README.md) to build the consumer app and sync its native projects.
 
 This is useful to run in CI to verify that the plugin builds for all platforms.
 

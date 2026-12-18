@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AdyenCheckout, Core, type CoreConfiguration, type PaymentResponseData } from '@adyen/adyen-web';
+import { AdyenCheckout, type CoreConfiguration, type PaymentResponseData } from '@adyen/adyen-web';
 import { Capacitor } from '@capacitor/core';
 import {
   Adyen,
@@ -8,116 +8,108 @@ import {
   type ExtendedCardConfiguration,
   type CardComponentOptions,
 } from '@foodello/capacitor-adyen';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { envConfig } from './config/env';
 
 import '@adyen/adyen-web/styles/adyen.css';
 import '@foodello/capacitor-adyen/dist/esm/styles.css';
 
+const environment = envConfig.adyen.environment;
+const clientKey = envConfig.adyen.clientKey;
+const countryCode = envConfig.adyen.countryCode;
+const locale = envConfig.adyen.locale;
+const isDev = envConfig.isDev;
+const testNativePresentation = envConfig.testNativePresentation;
+
+const PAYMENT_METHOD_JSON = {
+  // Your payment methods response here
+  paymentMethods: [
+    {
+      type: 'scheme',
+      name: 'Cards',
+      brands: ['mc', 'visa'],
+    },
+  ],
+};
+
+const globalConfiguration: CoreConfiguration = {
+  countryCode,
+  locale,
+  environment,
+  clientKey,
+  analytics: {
+    enabled: false,
+  },
+  paymentMethodsResponse: PAYMENT_METHOD_JSON,
+  onPaymentCompleted: (result, component) => {
+    console.log('Payment completed', result, component);
+  },
+  onPaymentFailed: (error, component) => {
+    console.error('Payment failed', error, component);
+  },
+  onError: (error) => {
+    console.error(error);
+  },
+  beforeSubmit: (state, component, actions) => {
+    console.log('beforeSubmit', state, component, actions);
+  },
+  onSubmit: (state, component, actions) => {
+    console.log('onSubmit', state, component, actions);
+    // Mimic a successful payment submission
+    // In real implementation, you would send `state.data` to your server
+    // and get the payment response from Adyen's /payments API
+    // and then call `actions.handleResponse` with that response.
+    // Here we just call it with an empty object to simulate success.
+    const response: PaymentResponseData = {
+      resultCode: 'Authorised',
+      type: 'scheme',
+    };
+    actions.resolve(response);
+  },
+  onAdditionalDetails: (state, component, actions) => {
+    console.log('onAdditionalDetails', state, component, actions);
+  },
+  onActionHandled: () => {
+    console.log('onActionHandled');
+  },
+  onChange: (state, component) => {
+    console.log('onChange', state, component);
+  },
+};
+
+const cardConfiguration: ExtendedCardConfiguration = {
+  /** Your Adyen card configuration here */
+  isDev,
+  testNativePresentation,
+};
+
 function App() {
-  const environment = envConfig.adyen.environment;
-  const clientKey = envConfig.adyen.clientKey;
-  const countryCode = envConfig.adyen.countryCode;
-  const locale = envConfig.adyen.locale;
-  const isDev = envConfig.isDev;
-  const testNativePresentation = envConfig.testNativePresentation;
-
-  const PAYMENT_METHOD_JSON = {
-    // Your payment methods response here
-    paymentMethods: [
-      {
-        type: 'scheme',
-        name: 'Cards',
-        brands: ['mc', 'visa'],
-      },
-    ],
-  };
-
-  const globalConfiguration: CoreConfiguration = {
-    countryCode,
-    locale,
-    environment,
-    clientKey,
-    analytics: {
-      enabled: false,
-    },
-    paymentMethodsResponse: PAYMENT_METHOD_JSON,
-    onPaymentCompleted: (result, component) => {
-      console.log('Payment completed', result, component);
-    },
-    onPaymentFailed: (error, component) => {
-      console.error('Payment failed', error, component);
-    },
-    onError: (error) => {
-      console.error(error);
-    },
-    beforeSubmit: (state, component, actions) => {
-      console.log('beforeSubmit', state, component, actions);
-    },
-    onSubmit: (state, component, actions) => {
-      console.log('onSubmit', state, component, actions);
-      // Mimic a successful payment submission
-      // In real implementation, you would send `state.data` to your server
-      // and get the payment response from Adyen's /payments API
-      // and then call `actions.handleResponse` with that response.
-      // Here we just call it with an empty object to simulate success.
-      const response: PaymentResponseData = {
-        resultCode: 'Authorised',
-        type: 'scheme',
-      };
-      actions.resolve(response);
-    },
-    onAdditionalDetails: (state, component, actions) => {
-      console.log('onAdditionalDetails', state, component, actions);
-    },
-    onActionHandled: () => {
-      console.log('onActionHandled');
-    },
-    onChange: (state, component) => {
-      console.log('onChange', state, component);
-    },
-  };
-
-  const cardConfiguration: ExtendedCardConfiguration = {
-    /** Your Adyen card configuration here */
-    isDev,
-    testNativePresentation,
-  };
-
-  const containerRef = useRef(null);
-  const coreRef = useRef<Core>(null);
-  const [isInitialized, setIsInitialized] = useState(false);
-
-  const initializeAdyen = async () => {
-    if (isInitialized || !containerRef.current) return;
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-
-      console.log('Initializing Adyen checkout...', globalConfiguration);
-      coreRef.current = await AdyenCheckout(globalConfiguration);
-      console.log('Adyen checkout created successfully');
-
-      if (Capacitor.isNativePlatform()) {
-        await Adyen.setCurrentPaymentMethods({
-          paymentMethodsJson: PAYMENT_METHOD_JSON,
-        });
-        console.log('Payment methods set for native platform');
-      }
-
-      if (containerRef.current && coreRef.current) {
-        const cardComponent = new CardWithNativeSupport(coreRef.current, cardConfiguration);
-        cardComponent.mount(containerRef.current);
-        setIsInitialized(true);
-      }
-    } catch (error) {
-      console.error('Failed to initialize Adyen:', error);
-    }
-  };
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    initializeAdyen();
-  }, [initializeAdyen]);
+    let disposed = false;
+    let card: CardWithNativeSupport | undefined;
+
+    const initializeAdyen = async () => {
+      const checkout = await AdyenCheckout(globalConfiguration);
+      if (disposed) return;
+
+      if (Capacitor.isNativePlatform()) {
+        await Adyen.setCurrentPaymentMethods({ paymentMethodsJson: PAYMENT_METHOD_JSON });
+      }
+
+      if (!disposed && containerRef.current) {
+        card = new CardWithNativeSupport(checkout, cardConfiguration);
+        card.mount(containerRef.current);
+      }
+    };
+
+    initializeAdyen().catch((error) => console.error('Failed to initialize Adyen:', error));
+    return () => {
+      disposed = true;
+      card?.unmount();
+    };
+  }, []);
 
   const presentCardComponent = async (options?: CardComponentOptions) => {
     if (!Capacitor.isNativePlatform()) return;
