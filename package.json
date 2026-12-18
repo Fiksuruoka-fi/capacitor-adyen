@@ -57,10 +57,10 @@
   },
   "devDependencies": {
     "@adyen/adyen-web": "^6.51.0",
-    "@capacitor/android": "^8.7.1",
-    "@capacitor/cli": "^8.7.1",
-    "@capacitor/core": "^8.7.1",
-    "@capacitor/ios": "^8.7.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
@@ -92,7 +92,7 @@
   },
   "peerDependencies": {
     "@adyen/adyen-web": "^6.33.0",
-    "@capacitor/core": ">=8.0.0"
+    "@capacitor/core": ">=9.0.0"
   },
   "overrides": {
     "rollup-plugin-postcss": { "cssnano": "$cssnano" },

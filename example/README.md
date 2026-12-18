@@ -5,8 +5,8 @@ This example demonstrates how to integrate the `@foodello/capacitor-adyen` plugi
 ## Prerequisites
 
 - **Node.js** v24
-- **iOS Development**: Xcode 26+ and iOS 15+ target device/simulator
-- **Android Development**: Android Studio with JDK 21, SDK 36 and API level 24+ target device/emulator
+- **iOS Development**: Xcode 27+ and iOS 16+ target device/simulator
+- **Android Development**: Android Studio with JDK 21, SDK 37 and API level 26+ target device/emulator
 
 ## Project Setup
 
@@ -21,6 +21,8 @@ npm ci
 npm run build
 npx cap sync
 ```
+
+Capacitor 9 syncs iOS against the local `@capacitor/ios` package. Because this example links to the repository root, `npx cap sync ios` also rewrites the plugin's root `Package.swift`. Keep that local path while building the example. Before committing or publishing the plugin, check the diff and retain the GitHub dependency on `ionic-team/capacitor` in the root manifest.
 
 ### 2. Configure Environment Variables
 
