@@ -6,7 +6,9 @@
     "inlineSources": true,
     "lib": ["dom", "es2017"],
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "rootDir": "src",
+    "types": ["node"],
     "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -18,6 +20,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "files": ["src/index.ts"],
+  "files": ["src/index.ts", "src/styles.d.ts"],
   "exclude": ["node_modules", "dist", "example", "scripts", "test", "android", "ios"]
 }

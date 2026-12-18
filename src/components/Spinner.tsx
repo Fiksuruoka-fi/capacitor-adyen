@@ -16,7 +16,7 @@ interface SpinnerProps {
  * Default Loading Spinner
  * @param props -
  */
-const Spinner = ({ inline = false, size = 'large' }: SpinnerProps) =>
+const Spinner = ({ inline = false, size = 'large' }: SpinnerProps): h.JSX.Element =>
   h(
     'div',
     {

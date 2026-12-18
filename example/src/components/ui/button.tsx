@@ -62,5 +62,5 @@ const Button = ({ className, variant, size, asChild = false, children, ...props 
   );
 };
 
-export { Button, buttonVariants };
+export { Button };
 export type { ButtonProps };

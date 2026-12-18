@@ -11,7 +11,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
-    .package(url: "https://github.com/Adyen/adyen-ios.git", .upToNextMajor(from: "5.23.1")),
+    .package(url: "https://github.com/Adyen/adyen-ios.git", .upToNextMajor(from: "5.28.0")),
   ],
   targets: [
     .target(
