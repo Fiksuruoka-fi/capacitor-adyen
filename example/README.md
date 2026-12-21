@@ -5,8 +5,8 @@ This example demonstrates how to integrate the `@foodello/capacitor-adyen` plugi
 ## Prerequisites
 
 - **Node.js** v24
-- **iOS Development**: Xcode 26+ and iOS 15+ target device/simulator
-- **Android Development**: Android Studio with JDK 21, SDK 36 and API level 24+ target device/emulator
+- **iOS Development**: Xcode 27+ and iOS 16+ target device/simulator
+- **Android Development**: Android Studio with JDK 21, SDK 37 and API level 26+ target device/emulator
 
 ## Project Setup
 
@@ -21,6 +21,10 @@ npm ci
 npm run build
 npx cap sync
 ```
+
+Build the plugin before running `npm ci` in the example. The example's `.npmrc` uses `install-links=true` so npm installs a copy of the local package. Capacitor 9 can then point that copy's Swift manifest at the app's `@capacitor/ios` without changing the repository's `Package.swift`.
+
+After changing the plugin, repeat the build, install and sync steps above to refresh the copy, including native sources. Changes within `example/src` still reload through Vite.
 
 ### 2. Configure Environment Variables
 
@@ -165,6 +169,8 @@ npx cap sync
 ```
 
 ### Platform-Specific Testing
+
+Run `npm run test:ios` from the example to build the web app, sync iOS and check that only the installed plugin uses the local Capacitor package.
 
 - **iOS Simulator**: Test different device sizes and iOS versions
 - **Android Emulator**: Test different API levels and screen densities
