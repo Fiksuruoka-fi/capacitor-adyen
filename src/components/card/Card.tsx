@@ -14,8 +14,6 @@ import type {
 
 import CardDetails from './CardDetails';
 
-import './styles.scss';
-
 class Card extends AdyenCardComponent {
   declare public props: AdyenCardComponent['props'] & ExtendedCardConfiguration;
 

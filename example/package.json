@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint src",
+    "lint": "eslint .",
     "ios": "npm run build && npx cap copy ios && npx cap open ios",
     "android": "npm run build && npx cap copy android && npx cap open android"
   },

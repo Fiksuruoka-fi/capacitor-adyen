@@ -10,7 +10,7 @@ This guide provides instructions for contributing to this Capacitor plugin.
 1. Use Node 24 and run `npm ci` in the repository root.
 
     ```shell
-    npm install
+    npm ci
     ```
 
 1. Install SwiftLint if you're on macOS.
@@ -31,7 +31,7 @@ Then, Rollup will bundle the code into a single file at `dist/plugin.js`. This f
 
 #### `npm test`
 
-Build the plugin and run the Node tests for native card events and the web fallback. The tests mock Adyen Web and the native bridge. They do not contact a merchant account.
+Build the plugin, check its public declarations with strict TypeScript settings and run the Node tests for native card events and the web fallback. The tests mock Adyen Web and the native bridge. They do not contact a merchant account.
 
 #### `npm run verify`
 
@@ -47,7 +47,7 @@ This is useful to run in CI to verify that the plugin builds for all platforms.
 
 #### `npm run lint` / `npm run fmt`
 
-Check formatting and code quality, autoformat/autofix if possible.
+These commands cover the plugin, Node scripts and tests, and Swift sources in the plugin and example. Run `npm --prefix example run lint` for the example’s React code and configuration files.
 
 This template is integrated with ESLint, Prettier, and SwiftLint. Using these tools is completely optional, but the [Capacitor Community](https://github.com/capacitor-community/) strives to have consistent code style and structure for easier cooperation.
 

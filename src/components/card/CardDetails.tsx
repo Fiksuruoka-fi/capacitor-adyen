@@ -4,6 +4,7 @@ import type { JSX } from 'preact';
 import Button from '../Button';
 import Spinner from '../Spinner';
 
+import './styles.scss';
 
 interface CardDetailsProps {
   ref: (ref: any) => void;
