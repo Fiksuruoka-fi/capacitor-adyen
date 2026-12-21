@@ -4,20 +4,22 @@ This example demonstrates how to integrate the `@foodello/capacitor-adyen` plugi
 
 ## Prerequisites
 
-- **Node.js** v18+
-- **iOS Development**: Xcode 14+ and iOS 13+ target device/simulator
-- **Android Development**: Android Studio with API level 21+ target device/emulator
+- **Node.js** v24
+- **iOS Development**: Xcode 26+ and iOS 15+ target device/simulator
+- **Android Development**: Android Studio with JDK 21, SDK 36 and API level 24+ target device/emulator
 
 ## Project Setup
 
 ### 1. Install Dependencies
 
 ```bash
-# Install project dependencies
-npm install
-
-# Install iOS native dependencies (if developing for iOS)
-cd ios/app && pod install && cd ../..
+# From the repository root
+npm ci
+npm run build
+cd example
+npm ci
+npm run build
+npx cap sync
 ```
 
 ### 2. Configure Environment Variables
@@ -142,8 +144,8 @@ The app will be available at `http://localhost:5173`. Note that native presentat
 **iOS Build Errors**:
 
 ```bash
-# Clean and reinstall pods
-cd ios/App && rm -rf Pods Podfile.lock && pod install
+# Regenerate the local Swift package dependencies
+npx cap sync ios
 ```
 
 **Android Build Errors**:

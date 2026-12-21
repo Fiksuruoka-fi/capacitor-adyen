@@ -6,7 +6,21 @@ import typescript from '@rollup/plugin-typescript';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import postcss from 'rollup-plugin-postcss';
-import * as sass from 'sass-embedded';
+import { compileStringAsync } from 'sass-embedded';
+import { pathToFileURL } from 'node:url';
+
+// The built-in PostCSS loader calls Sass's removed legacy render API.
+const sassLoader = {
+  name: 'sass',
+  test: /\.scss$/,
+  async process({ code }) {
+    const { css, sourceMap } = await compileStringAsync(code, {
+      url: pathToFileURL(this.id),
+      sourceMap: true,
+    });
+    return { code: css, map: sourceMap };
+  },
+};
 
 const external = ['@capacitor/core', '@adyen/adyen-web', 'preact', 'preact/hooks'];
 
@@ -39,7 +53,8 @@ export default [
         sourceMap: { inline: false, annotation: false },
         map: { inline: false, annotation: false, sourcesContent: false },
         plugins: [autoprefixer(), cssnano()],
-        use: { sass },
+        use: ['sass'],
+        loaders: [sassLoader],
       }),
       ...basePlugins,
     ],
@@ -75,7 +90,8 @@ export default [
       postcss({
         extract: false,
         sourceMap: false,
-        use: { sass },
+        use: ['sass'],
+        loaders: [sassLoader],
       }),
       ...basePlugins,
     ],
