@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "capacitor-ios", path: "symlinks/capacitor-ios"),
-        .package(name: "FoodelloCapacitorAdyen", path: "../../../..")
+        .package(name: "FoodelloCapacitorAdyen", path: "../../../node_modules/@foodello/capacitor-adyen")
     ],
     targets: [
         .target(

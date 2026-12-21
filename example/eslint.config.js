@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
 export default defineConfig(
   globalIgnores(['dist/', 'android/', 'ios/']),
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'test/**/*.js'],
     extends: [js.configs.recommended],
   },
   {
@@ -21,7 +21,7 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.config.{js,ts}'],
+    files: ['*.config.{js,ts}', 'test/**/*.js'],
     languageOptions: { globals: globals.nodeBuiltin },
   },
 );

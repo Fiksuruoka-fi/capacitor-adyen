@@ -22,7 +22,9 @@ npm run build
 npx cap sync
 ```
 
-Capacitor 9 syncs iOS against the local `@capacitor/ios` package. Because this example links to the repository root, `npx cap sync ios` also rewrites the plugin's root `Package.swift`. Keep that local path while building the example. Before committing or publishing the plugin, check the diff and retain the GitHub dependency on `ionic-team/capacitor` in the root manifest.
+Build the plugin before running `npm ci` in the example. The example's `.npmrc` uses `install-links=true` so npm installs a copy of the local package. Capacitor 9 can then point that copy's Swift manifest at the app's `@capacitor/ios` without changing the repository's `Package.swift`.
+
+After changing the plugin, repeat the build, install and sync steps above to refresh the copy, including native sources. Changes within `example/src` still reload through Vite.
 
 ### 2. Configure Environment Variables
 
@@ -167,6 +169,8 @@ npx cap sync
 ```
 
 ### Platform-Specific Testing
+
+Run `npm run test:ios` from the example to build the web app, sync iOS and check that only the installed plugin uses the local Capacitor package.
 
 - **iOS Simulator**: Test different device sizes and iOS versions
 - **Android Emulator**: Test different API levels and screen densities
